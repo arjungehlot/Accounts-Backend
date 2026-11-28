@@ -43,6 +43,7 @@ export const getClientStatement = async (req, res, next) => {
       else if (paid > 0) status = 'partial';
       return {
         invoiceNumber: inv.invoiceNumber,
+        quotationNumber: inv.quotationNumber || '',
         projectName: inv.projectName || '',
         invoiceDate: inv.invoiceDate,
         dueDate: inv.dueDate,
@@ -98,9 +99,15 @@ export const getClientStatement = async (req, res, next) => {
         company: {
           name: s.companyName || 'BuildSoftware', phone: s.phone || '', email: s.email || '', website: s.website || '',
           address: [s.address, s.city, s.state].filter(Boolean).join(', '),
+          addressRaw: s.address || '', city: s.city || '', state: s.state || '', pincode: s.pincode || '',
+          gstin: s.gstin || '', termsConditions: s.termsConditions || '',
           bank: { bankName: s.bankName || '', accountHolder: s.accountHolder || '', accountNumber: s.accountNumber || '', ifsc: s.ifsc || '', upiId: s.upiId || '' },
         },
-        client: { name: client.clientName, company: client.companyName || '' },
+        client: {
+          name: client.clientName, company: client.companyName || '',
+          email: client.email || '', phone: client.phone || '', billingAddress: client.billingAddress || '',
+          city: client.city || '', state: client.state || '', pincode: client.pincode || '', gstin: client.gstin || '',
+        },
         summary: {
           totalBilled, totalReceived, pending, overdue,
           percentPaid: totalBilled > 0 ? Math.min(100, Math.round((totalReceived / totalBilled) * 100)) : 0,
